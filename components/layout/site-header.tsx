@@ -2,13 +2,14 @@ import Link from "next/link";
 
 import { LogoMark } from "@/components/icons/logo-mark";
 import { MobileNav } from "@/components/layout/mobile-nav";
+import { ThemeSwitcher } from "@/components/theme/theme-switcher";
 import { buttonStyles } from "@/components/ui/button";
 import { Container } from "@/components/ui/container";
 import { navItems } from "@/lib/constants";
 
 export function SiteHeader() {
   return (
-    <header className="sticky top-0 z-30 border-b-[4px] border-black bg-background/95 backdrop-blur-sm">
+    <header className="theme-header sticky top-0 z-30">
       <Container className="flex h-20 items-center justify-between gap-6">
         <Link className="flex items-center gap-3" href="/">
           <LogoMark />
@@ -33,6 +34,7 @@ export function SiteHeader() {
         </nav>
 
         <div className="flex items-center gap-3">
+          <ThemeSwitcher className="hidden md:inline-flex" />
           <Link
             className={buttonStyles({ variant: "highlight", size: "sm", className: "hidden md:inline-flex" })}
             href="#contact"

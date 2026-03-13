@@ -7,7 +7,7 @@ export function SiteFooter() {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="border-t-[4px] border-black bg-card py-10">
+    <footer className="theme-footer py-10">
       <Container className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
         <div className="space-y-3">
           <p className="font-display text-2xl uppercase tracking-[0.18em]">Brutal Design</p>
@@ -23,7 +23,7 @@ export function SiteFooter() {
           {navItems.map((item) => (
             <Link
               key={item.href}
-              className="font-display rounded-full border-[3px] border-black bg-brand-yellow px-4 py-2 text-xs uppercase tracking-[0.18em] shadow-brutal-sm transition duration-150 hover:-translate-x-1 hover:-translate-y-1"
+              className="theme-chip theme-lift font-display bg-brand-yellow px-4 py-2 text-xs uppercase tracking-[0.18em]"
               href={item.href}
             >
               {item.label}

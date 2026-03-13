@@ -12,9 +12,6 @@
   --color-brand-pink: var(--brand-pink);
   --color-brand-green: var(--brand-green);
   --color-brand-orange: var(--brand-orange);
-  --shadow-brutal-sm: var(--shadow-brutal-sm);
-  --shadow-brutal-md: var(--shadow-brutal-md);
-  --shadow-brutal-lg: var(--shadow-brutal-lg);
 }
 
 * {
@@ -34,8 +31,11 @@ body {
   min-height: 100vh;
   background-color: var(--background);
   background-image:
-    linear-gradient(rgba(0, 0, 0, 0.08) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(0, 0, 0, 0.08) 1px, transparent 1px);
+    radial-gradient(circle at top left, var(--page-glow-1), transparent 24%),
+    radial-gradient(circle at 80% 12%, var(--page-glow-2), transparent 24%),
+    radial-gradient(circle at 20% 88%, var(--page-glow-3), transparent 20%),
+    linear-gradient(var(--page-grid-color) 1px, transparent 1px),
+    linear-gradient(90deg, var(--page-grid-color) 1px, transparent 1px);
   background-size: 28px 28px;
   color: var(--foreground);
   font-family: var(--font-display), sans-serif;
@@ -68,6 +68,112 @@ textarea {
 
 .font-mono-brutal {
   font-family: var(--font-mono), monospace;
+}
+
+.theme-panel {
+  border: var(--surface-border-strong) solid var(--line);
+  border-radius: var(--surface-radius-card);
+  box-shadow: var(--surface-shadow-md);
+  -webkit-backdrop-filter: var(--surface-blur);
+  backdrop-filter: var(--surface-blur);
+}
+
+.theme-control {
+  border: var(--surface-border-strong) solid var(--line);
+  border-radius: var(--surface-radius-control);
+  box-shadow: var(--surface-shadow-sm);
+  -webkit-backdrop-filter: var(--surface-blur);
+  backdrop-filter: var(--surface-blur);
+}
+
+.theme-field {
+  border: var(--surface-border-strong) solid var(--line);
+  border-radius: var(--surface-radius-control);
+  box-shadow: var(--surface-shadow-sm);
+  -webkit-backdrop-filter: var(--surface-blur);
+  backdrop-filter: var(--surface-blur);
+}
+
+.theme-chip {
+  border: var(--surface-border-thin) solid var(--line);
+  border-radius: var(--radius-pill);
+  box-shadow: var(--surface-shadow-sm);
+  -webkit-backdrop-filter: var(--surface-blur);
+  backdrop-filter: var(--surface-blur);
+}
+
+.theme-icon-disc {
+  border: var(--surface-border-thin) solid var(--line);
+  border-radius: 999px;
+  box-shadow: var(--surface-shadow-sm);
+  -webkit-backdrop-filter: var(--surface-blur);
+  backdrop-filter: var(--surface-blur);
+}
+
+.theme-ornament {
+  border: var(--surface-border-strong) solid var(--line);
+  box-shadow: var(--surface-shadow-md);
+  -webkit-backdrop-filter: var(--surface-blur);
+  backdrop-filter: var(--surface-blur);
+}
+
+.theme-divider-top {
+  border-top: var(--surface-border-strong) solid var(--line);
+}
+
+.theme-divider-y {
+  border-top: var(--surface-border-strong) solid var(--line);
+  border-bottom: var(--surface-border-strong) solid var(--line);
+}
+
+.theme-lift {
+  transition:
+    transform 150ms ease,
+    box-shadow 150ms ease,
+    background-color 150ms ease,
+    border-color 150ms ease;
+}
+
+.theme-lift:hover {
+  transform: translate(var(--surface-hover-x), var(--surface-hover-y));
+  box-shadow: var(--surface-shadow-lg);
+}
+
+.theme-header {
+  border-bottom: var(--surface-border-strong) solid var(--line);
+  background: var(--header-bg);
+  -webkit-backdrop-filter: blur(var(--header-blur));
+  backdrop-filter: blur(var(--header-blur));
+}
+
+.theme-footer {
+  border-top: var(--surface-border-strong) solid var(--line);
+  background: var(--footer-bg);
+}
+
+.theme-dropdown-panel {
+  border: var(--surface-border-strong) solid var(--line);
+  border-radius: calc(var(--surface-radius-card) + 0.2rem);
+  background: var(--card);
+  box-shadow: var(--surface-shadow-lg);
+  -webkit-backdrop-filter: var(--surface-blur);
+  backdrop-filter: var(--surface-blur);
+}
+
+.theme-dropdown-item {
+  border-radius: calc(var(--surface-radius-control) - 0.15rem);
+  transition:
+    background-color 150ms ease,
+    transform 150ms ease;
+}
+
+.theme-dropdown-item[data-state="checked"],
+.theme-dropdown-item[data-highlighted] {
+  background: color-mix(in srgb, var(--brand-cyan) 42%, var(--card));
+}
+
+.theme-dropdown-item[data-highlighted] {
+  transform: translate(var(--surface-hover-x), var(--surface-hover-y));
 }
 
 :focus-visible {

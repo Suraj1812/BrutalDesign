@@ -20,7 +20,9 @@ export function FeaturesSection() {
           {featureItems.map((item, index) => (
             <Reveal delay={index * 0.05} key={item.title}>
               <CardShell className="h-full space-y-5">
-                <div className={`flex size-14 items-center justify-center rounded-[1rem] border-[4px] border-black shadow-brutal-sm ${item.accent}`}>
+                <div
+                  className={`theme-ornament flex size-14 items-center justify-center rounded-[1rem] ${item.accent}`}
+                >
                   <item.icon className="size-6" />
                 </div>
                 <div className="space-y-3">

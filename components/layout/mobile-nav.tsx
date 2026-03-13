@@ -5,6 +5,7 @@ import { Menu, X } from "lucide-react";
 import Link from "next/link";
 
 import { LogoMark } from "@/components/icons/logo-mark";
+import { ThemeSwitcher } from "@/components/theme/theme-switcher";
 import { Button, buttonStyles } from "@/components/ui/button";
 import { navItems } from "@/lib/constants";
 
@@ -24,7 +25,7 @@ export function MobileNav() {
       </Dialog.Trigger>
       <Dialog.Portal>
         <Dialog.Overlay className="fixed inset-0 z-40 bg-black/35" />
-        <Dialog.Content className="fixed inset-x-4 top-4 z-50 rounded-[1.2rem] border-[4px] border-black bg-card p-5 shadow-brutal-lg focus:outline-none md:hidden">
+        <Dialog.Content className="theme-dropdown-panel fixed inset-x-4 top-4 z-50 p-5 focus:outline-none md:hidden">
           <div className="flex items-center justify-between gap-4">
             <Dialog.Title asChild>
               <div className="flex items-center gap-3">
@@ -45,7 +46,11 @@ export function MobileNav() {
             </Dialog.Close>
           </div>
 
-          <div className="mt-8 flex flex-col gap-3">
+          <div className="mt-6">
+            <ThemeSwitcher align="start" className="w-full" />
+          </div>
+
+          <div className="mt-5 flex flex-col gap-3">
             {navItems.map((item) => (
               <Dialog.Close asChild key={item.href}>
                 <Link className={buttonStyles({ variant: "outline", className: "justify-between" })} href={item.href}>

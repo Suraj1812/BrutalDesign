@@ -48,16 +48,16 @@ export function HeroSection() {
         </Reveal>
 
         <Reveal className="relative" delay={0.12}>
-          <div className="absolute -left-6 top-10 hidden size-20 rounded-[1.2rem] border-[4px] border-black bg-brand-pink shadow-brutal-md md:block" />
-          <div className="absolute -right-6 bottom-12 hidden size-24 rotate-12 rounded-full border-[4px] border-black bg-brand-yellow shadow-brutal-sm md:block" />
+          <div className="theme-ornament absolute -left-6 top-10 hidden size-20 rounded-[1.2rem] bg-brand-pink md:block" />
+          <div className="theme-ornament absolute -right-6 bottom-12 hidden size-24 rotate-12 rounded-full bg-brand-yellow md:block" />
 
           <CardShell className="relative overflow-hidden bg-canvas p-6 md:p-8">
-            <div className="mb-6 flex items-center justify-between rounded-[1rem] border-[4px] border-black bg-card px-4 py-3 shadow-brutal-sm">
+            <div className="theme-panel mb-6 flex items-center justify-between bg-card px-4 py-3">
               <div>
                 <p className="font-display text-sm uppercase tracking-[0.18em]">Build rhythm</p>
                 <p className="text-sm text-foreground/65">Foundation to launch polish</p>
               </div>
-              <div className="flex items-center gap-2 rounded-full border-[3px] border-black bg-brand-green px-3 py-1 shadow-brutal-sm">
+              <div className="theme-chip flex items-center gap-2 bg-brand-green px-3 py-1">
                 <Sparkles className="size-4" />
                 <span className="font-display text-xs uppercase tracking-[0.18em]">Ready</span>
               </div>

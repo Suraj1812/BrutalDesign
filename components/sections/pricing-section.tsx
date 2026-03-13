@@ -31,7 +31,7 @@ export function PricingSection() {
                   {plan.highlight ? <Badge className="bg-card">Best value</Badge> : null}
                 </div>
 
-                <div className="my-8 border-y-[4px] border-black py-6">
+                <div className="theme-divider-y my-8 py-6">
                   <p className="font-display text-5xl leading-none">{plan.price}</p>
                   <p className="mt-2 font-mono-brutal text-xs uppercase tracking-[0.18em] text-foreground/70">
                     Project base price
@@ -41,7 +41,7 @@ export function PricingSection() {
                 <ul className="mt-auto space-y-3">
                   {plan.features.map((feature) => (
                     <li className="flex items-start gap-3 text-sm leading-7" key={feature}>
-                      <span className="mt-1 flex size-6 shrink-0 items-center justify-center rounded-full border-[3px] border-black bg-card shadow-brutal-sm">
+                      <span className="theme-icon-disc mt-1 flex size-6 shrink-0 items-center justify-center bg-card">
                         <Check className="size-3" />
                       </span>
                       <span>{feature}</span>

@@ -16,7 +16,7 @@ export function AccordionItem({
   return (
     <AccordionPrimitive.Item
       className={cn(
-        "overflow-hidden rounded-[1rem] border-[4px] border-black bg-card shadow-brutal-sm",
+        "theme-panel overflow-hidden bg-card",
         className,
       )}
       {...props}

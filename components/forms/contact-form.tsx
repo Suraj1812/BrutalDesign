@@ -118,7 +118,7 @@ export function ContactForm() {
             aria-describedby={form.formState.errors.budget ? "budget-error" : undefined}
             aria-invalid={Boolean(form.formState.errors.budget)}
             id="budget"
-            className="min-h-12 w-full rounded-[0.95rem] border-[4px] border-black bg-card px-4 py-3 text-sm text-foreground shadow-brutal-sm focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-brand-cyan focus-visible:ring-offset-4 focus-visible:ring-offset-background"
+            className="theme-field min-h-12 w-full bg-card px-4 py-3 text-sm text-foreground focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-brand-cyan focus-visible:ring-offset-4 focus-visible:ring-offset-background"
             {...form.register("budget")}
           >
             {budgetOptions.map((option) => (

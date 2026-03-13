@@ -27,7 +27,7 @@ export function ContactSection() {
                         Sharp handoff, fast response
                       </p>
                     </div>
-                    <span className="flex size-12 items-center justify-center rounded-full border-[4px] border-black bg-card shadow-brutal-sm">
+                    <span className="theme-icon-disc flex size-12 items-center justify-center bg-card">
                       <item.icon className="size-5" />
                     </span>
                   </CardShell>

@@ -1,4 +1,5 @@
-:root {
+:root,
+html[data-theme="neo"] {
   --background: #fffef8;
   --foreground: #0d0d0d;
   --card: #ffffff;
@@ -9,12 +10,92 @@
   --brand-pink: #ff8ed8;
   --brand-green: #7cf29a;
   --brand-orange: #ff5a36;
-  --border-thin: 3px;
-  --border-strong: 4px;
-  --shadow-brutal-sm: 4px 4px 0 0 #000;
-  --shadow-brutal-md: 6px 6px 0 0 #000;
-  --shadow-brutal-lg: 10px 10px 0 0 #000;
-  --radius-card: 1rem;
-  --radius-pill: 999px;
+  --line: #000000;
+  --surface-border-thin: 3px;
+  --surface-border-strong: 4px;
+  --surface-radius-card: 1rem;
+  --surface-radius-control: 0.95rem;
+  --surface-blur: none;
+  --header-blur: 8px;
+  --header-bg: rgba(255, 254, 248, 0.94);
+  --footer-bg: #ffffff;
+  --surface-shadow-sm: 4px 4px 0 0 var(--line);
+  --surface-shadow-md: 6px 6px 0 0 var(--line);
+  --surface-shadow-lg: 10px 10px 0 0 var(--line);
+  --surface-hover-x: -4px;
+  --surface-hover-y: -4px;
+  --page-grid-color: rgba(0, 0, 0, 0.08);
+  --page-glow-1: rgba(255, 216, 77, 0.2);
+  --page-glow-2: rgba(0, 194, 255, 0.18);
+  --page-glow-3: rgba(255, 142, 216, 0.18);
   --max-width: 1180px;
+  --radius-pill: 999px;
+}
+
+html[data-theme="glass"] {
+  --background: #dbeafe;
+  --foreground: #10213a;
+  --card: rgba(255, 255, 255, 0.38);
+  --canvas: rgba(255, 255, 255, 0.24);
+  --muted: rgba(255, 255, 255, 0.22);
+  --brand-yellow: rgba(255, 216, 77, 0.5);
+  --brand-cyan: rgba(0, 194, 255, 0.34);
+  --brand-pink: rgba(255, 142, 216, 0.38);
+  --brand-green: rgba(124, 242, 154, 0.34);
+  --brand-orange: rgba(255, 90, 54, 0.4);
+  --line: rgba(255, 255, 255, 0.58);
+  --surface-border-thin: 1px;
+  --surface-border-strong: 1.5px;
+  --surface-radius-card: 1.5rem;
+  --surface-radius-control: 1.25rem;
+  --surface-blur: blur(24px) saturate(180%);
+  --header-blur: 28px;
+  --header-bg: rgba(255, 255, 255, 0.22);
+  --footer-bg: rgba(255, 255, 255, 0.24);
+  --surface-shadow-sm: 0 14px 30px rgba(15, 23, 42, 0.13);
+  --surface-shadow-md: 0 18px 42px rgba(15, 23, 42, 0.17);
+  --surface-shadow-lg: 0 26px 54px rgba(15, 23, 42, 0.2);
+  --surface-hover-x: -2px;
+  --surface-hover-y: -2px;
+  --page-grid-color: rgba(255, 255, 255, 0.16);
+  --page-glow-1: rgba(255, 255, 255, 0.5);
+  --page-glow-2: rgba(56, 189, 248, 0.26);
+  --page-glow-3: rgba(251, 113, 133, 0.18);
+}
+
+html[data-theme="soft"] {
+  --background: #e9eef5;
+  --foreground: #202b38;
+  --card: #e9eef5;
+  --canvas: #dde6f1;
+  --muted: #f1f5fa;
+  --brand-yellow: #f6d67f;
+  --brand-cyan: #b6d9f1;
+  --brand-pink: #f0d0de;
+  --brand-green: #c6dfc0;
+  --brand-orange: #efb8a2;
+  --line: rgba(255, 255, 255, 0.82);
+  --surface-border-thin: 1px;
+  --surface-border-strong: 1px;
+  --surface-radius-card: 1.75rem;
+  --surface-radius-control: 1.4rem;
+  --surface-blur: none;
+  --header-blur: 0px;
+  --header-bg: rgba(233, 238, 245, 0.94);
+  --footer-bg: #e9eef5;
+  --surface-shadow-sm:
+    8px 8px 16px rgba(163, 177, 198, 0.5),
+    -8px -8px 16px rgba(255, 255, 255, 0.9);
+  --surface-shadow-md:
+    14px 14px 28px rgba(163, 177, 198, 0.54),
+    -14px -14px 28px rgba(255, 255, 255, 0.92);
+  --surface-shadow-lg:
+    18px 18px 34px rgba(163, 177, 198, 0.56),
+    -18px -18px 34px rgba(255, 255, 255, 0.95);
+  --surface-hover-x: 0px;
+  --surface-hover-y: -2px;
+  --page-grid-color: rgba(255, 255, 255, 0.16);
+  --page-glow-1: rgba(255, 255, 255, 0.62);
+  --page-glow-2: rgba(182, 217, 241, 0.45);
+  --page-glow-3: rgba(240, 208, 222, 0.42);
 }

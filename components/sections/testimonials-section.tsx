@@ -21,7 +21,7 @@ export function TestimonialsSection() {
             <Reveal delay={index * 0.06} key={item.name}>
               <CardShell className={`h-full space-y-5 ${item.accent}`}>
                 <p className="text-lg leading-8 text-foreground">“{item.quote}”</p>
-                <div className="border-t-[4px] border-black pt-4">
+                <div className="theme-divider-top pt-4">
                   <p className="font-display text-xl uppercase tracking-[0.12em]">{item.name}</p>
                   <p className="font-mono-brutal text-xs uppercase tracking-[0.18em] text-foreground/70">
                     {item.role}

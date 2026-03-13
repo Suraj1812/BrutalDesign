@@ -7,13 +7,13 @@ type ButtonSize = "sm" | "md" | "lg";
 
 const variantStyles: Record<ButtonVariant, string> = {
   primary:
-    "bg-brand-yellow text-foreground shadow-brutal-sm hover:bg-brand-cyan hover:shadow-brutal-md",
+    "bg-brand-yellow text-foreground hover:bg-brand-cyan",
   secondary:
-    "bg-brand-pink text-foreground shadow-brutal-sm hover:bg-brand-green hover:shadow-brutal-md",
+    "bg-brand-pink text-foreground hover:bg-brand-green",
   outline:
-    "bg-card text-foreground shadow-brutal-sm hover:bg-muted hover:shadow-brutal-md",
+    "bg-card text-foreground hover:bg-muted",
   highlight:
-    "bg-brand-orange text-white shadow-brutal-sm hover:bg-brand-yellow hover:text-foreground hover:shadow-brutal-md",
+    "bg-brand-orange text-white hover:bg-brand-yellow hover:text-foreground",
 };
 
 const sizeStyles: Record<ButtonSize, string> = {
@@ -32,7 +32,7 @@ export function buttonStyles({
   className?: string;
 }) {
   return cn(
-    "font-display inline-flex items-center justify-center gap-2 rounded-[0.95rem] border-[4px] border-black uppercase tracking-[0.18em] transition duration-150 hover:-translate-x-1 hover:-translate-y-1 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-brand-cyan focus-visible:ring-offset-4 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-60",
+    "theme-control theme-lift font-display inline-flex items-center justify-center gap-2 uppercase tracking-[0.18em] transition duration-150 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-brand-cyan focus-visible:ring-offset-4 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-60",
     variantStyles[variant],
     sizeStyles[size],
     className,

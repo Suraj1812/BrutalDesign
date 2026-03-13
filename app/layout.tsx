@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import type { Metadata } from "next";
 import localFont from "next/font/local";
 
+import { ThemeProvider, ThemeScript } from "@/components/theme/theme-provider";
 import { siteConfig, getSiteUrl } from "@/lib/site";
 
 import "./globals.css";
@@ -105,15 +106,23 @@ export default function RootLayout({
   children: ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${spaceGrotesk.variable} ${ibmPlexMono.variable}`}>
+    <html
+      lang="en"
+      className={`${spaceGrotesk.variable} ${ibmPlexMono.variable}`}
+      data-theme="neo"
+      suppressHydrationWarning
+    >
       <body className="antialiased">
+        <ThemeScript />
+        <ThemeProvider>
         <a
-          className="font-display sr-only fixed left-4 top-4 z-50 rounded-full border-[4px] border-black bg-brand-yellow px-4 py-2 text-xs uppercase tracking-[0.18em] text-foreground shadow-brutal-sm focus:not-sr-only"
+          className="theme-chip font-display sr-only fixed left-4 top-4 z-50 bg-brand-yellow px-4 py-2 text-xs uppercase tracking-[0.18em] text-foreground focus:not-sr-only"
           href="#main-content"
         >
           Skip to content
         </a>
         {children}
+        </ThemeProvider>
       </body>
     </html>
   );
