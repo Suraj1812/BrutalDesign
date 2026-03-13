@@ -1,0 +1,20 @@
+:root {
+  --background: #fffef8;
+  --foreground: #0d0d0d;
+  --card: #ffffff;
+  --canvas: #fff3c2;
+  --muted: #f6f1df;
+  --brand-yellow: #ffd84d;
+  --brand-cyan: #00c2ff;
+  --brand-pink: #ff8ed8;
+  --brand-green: #7cf29a;
+  --brand-orange: #ff5a36;
+  --border-thin: 3px;
+  --border-strong: 4px;
+  --shadow-brutal-sm: 4px 4px 0 0 #000;
+  --shadow-brutal-md: 6px 6px 0 0 #000;
+  --shadow-brutal-lg: 10px 10px 0 0 #000;
+  --radius-card: 1rem;
+  --radius-pill: 999px;
+  --max-width: 1180px;
+}
