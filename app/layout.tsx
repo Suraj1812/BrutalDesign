@@ -1,9 +1,10 @@
 import type { ReactNode } from "react";
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 
 import { ThemeProvider, ThemeScript } from "@/components/theme/theme-provider";
 import { siteConfig, getSiteUrl } from "@/lib/site";
+import { defaultTheme, getThemeIconHref, getThemeOption } from "@/lib/themes";
 
 import "./globals.css";
 
@@ -52,23 +53,41 @@ const ibmPlexMono = localFont({
 });
 
 const siteUrl = getSiteUrl();
+const defaultThemeMeta = getThemeOption(defaultTheme).meta;
+const defaultThemeIconHref = getThemeIconHref(defaultTheme);
 
 export const metadata: Metadata = {
   metadataBase: siteUrl,
-  applicationName: siteConfig.name,
+  applicationName: defaultThemeMeta.applicationName,
   title: {
-    default: siteConfig.title,
+    default: siteConfig.homeTitle,
     template: `%s | ${siteConfig.name}`,
   },
-  description: siteConfig.description,
-  keywords: [
-    "Next.js starter",
-    "neobrutal design",
-    "Tailwind CSS",
-    "Radix UI",
-    "Motion for React",
-    "landing page template",
-  ],
+  description: siteConfig.homeDescription,
+  keywords: siteConfig.keywords,
+  category: siteConfig.category,
+  classification: "Design system starter and marketing website template",
+  referrer: "origin-when-cross-origin",
+  creator: siteConfig.name,
+  publisher: siteConfig.name,
+  authors: [{ name: siteConfig.name, url: siteUrl.toString() }],
+  formatDetection: {
+    email: false,
+    address: false,
+    telephone: false,
+  },
+  robots: {
+    index: true,
+    follow: true,
+    nocache: false,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+      "max-video-preview": -1,
+    },
+  },
   alternates: {
     canonical: "/",
   },
@@ -76,8 +95,9 @@ export const metadata: Metadata = {
     type: "website",
     url: "/",
     siteName: siteConfig.name,
-    title: siteConfig.title,
-    description: siteConfig.description,
+    locale: siteConfig.locale,
+    title: siteConfig.homeTitle,
+    description: siteConfig.homeDescription,
     images: [
       {
         url: "/opengraph-image",
@@ -89,15 +109,39 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: siteConfig.title,
-    description: siteConfig.description,
-    images: ["/twitter-image"],
+    title: siteConfig.homeTitle,
+    description: siteConfig.homeDescription,
+    images: [
+      {
+        url: "/opengraph-image",
+        alt: siteConfig.ogImageAlt,
+      },
+    ],
+  },
+  verification: {
+    google: process.env.GOOGLE_SITE_VERIFICATION,
+    yandex: process.env.YANDEX_VERIFICATION,
+    yahoo: process.env.YAHOO_SITE_VERIFICATION,
+    other: process.env.BING_SITE_VERIFICATION
+      ? {
+          "msvalidate.01": process.env.BING_SITE_VERIFICATION,
+        }
+      : undefined,
   },
   manifest: "/manifest.webmanifest",
-  icons: {
-    icon: [{ url: "/icon.svg", type: "image/svg+xml" }],
-    apple: [{ url: "/icon.svg", type: "image/svg+xml" }],
+  appleWebApp: {
+    title: defaultThemeMeta.applicationName,
+    capable: true,
+    statusBarStyle: "default",
   },
+  icons: {
+    icon: [{ url: defaultThemeIconHref, type: "image/svg+xml" }],
+    apple: [{ url: defaultThemeIconHref, type: "image/svg+xml" }],
+  },
+};
+
+export const viewport: Viewport = {
+  themeColor: defaultThemeMeta.themeColor,
 };
 
 export default function RootLayout({
@@ -115,13 +159,13 @@ export default function RootLayout({
       <body className="antialiased">
         <ThemeScript />
         <ThemeProvider>
-        <a
-          className="theme-chip font-display sr-only fixed left-4 top-4 z-50 bg-brand-yellow px-4 py-2 text-xs uppercase tracking-[0.18em] text-foreground focus:not-sr-only"
-          href="#main-content"
-        >
-          Skip to content
-        </a>
-        {children}
+          <a
+            className="theme-chip font-display sr-only fixed left-4 top-4 z-50 bg-brand-yellow px-4 py-2 text-xs uppercase tracking-[0.18em] text-foreground focus:not-sr-only"
+            href="#main-content"
+          >
+            Skip to content
+          </a>
+          {children}
         </ThemeProvider>
       </body>
     </html>

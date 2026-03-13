@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <filter id="softShadow" x="0" y="0" width="64" height="64" color-interpolation-filters="sRGB">
+      <feDropShadow dx="3" dy="3" stdDeviation="3" flood-color="#a8b7c8" flood-opacity="0.55"/>
+      <feDropShadow dx="-3" dy="-3" stdDeviation="3" flood-color="#ffffff" flood-opacity="0.95"/>
+    </filter>
+  </defs>
+  <g filter="url(#softShadow)">
+    <rect x="10" y="12" width="38" height="38" rx="12" fill="#e8eef6"/>
+  </g>
+  <circle cx="49" cy="15" r="7" fill="#f0d0de" stroke="#ffffff" stroke-width="2"/>
+  <text
+    x="29"
+    y="36"
+    text-anchor="middle"
+    font-family="Arial, sans-serif"
+    font-size="17"
+    font-weight="800"
+    letter-spacing="1.1"
+    fill="#314255"
+  >
+    BS
+  </text>
+</svg>

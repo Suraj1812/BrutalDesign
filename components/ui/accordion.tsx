@@ -51,7 +51,13 @@ export function AccordionContent({
   ...props
 }: AccordionPrimitive.AccordionContentProps) {
   return (
-    <AccordionPrimitive.Content className={cn("px-5 pb-5 text-sm leading-7", className)} {...props}>
+    <AccordionPrimitive.Content
+      className={cn(
+        "accordion-content overflow-hidden px-5 pb-5 text-sm leading-7",
+        className,
+      )}
+      {...props}
+    >
       {children}
     </AccordionPrimitive.Content>
   );

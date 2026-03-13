@@ -29,9 +29,14 @@ Create a local environment file from `.env.example` and set:
 
 ```bash
 NEXT_PUBLIC_SITE_URL=https://your-domain.com
+GOOGLE_SITE_VERIFICATION=
+BING_SITE_VERIFICATION=
+YANDEX_VERIFICATION=
+YAHOO_SITE_VERIFICATION=
 ```
 
 Use your production domain so canonical URLs, sitemap output, robots metadata, and social metadata all point to the right host.
+Add verification values when you connect Google Search Console, Bing Webmaster Tools, Yandex, or Yahoo.
 
 ## Quality checks
 

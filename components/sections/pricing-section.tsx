@@ -3,7 +3,7 @@ import { Check } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { CardShell } from "@/components/ui/card-shell";
 import { Container } from "@/components/ui/container";
-import { Reveal } from "@/components/ui/reveal";
+import { Float, Reveal, RevealList, RevealListItem } from "@/components/ui/reveal";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { pricingPlans } from "@/lib/constants";
 
@@ -11,7 +11,7 @@ export function PricingSection() {
   return (
     <section className="py-16 md:py-24" id="pricing">
       <Container className="space-y-10">
-        <Reveal>
+        <Reveal variant="left">
           <SectionHeading
             description="Each tier is framed around scope and reuse so the site can expand without throwing away the initial system."
             eyebrow="Pricing"
@@ -21,14 +21,22 @@ export function PricingSection() {
 
         <div className="grid gap-5 lg:grid-cols-3">
           {pricingPlans.map((plan, index) => (
-            <Reveal delay={index * 0.06} key={plan.name}>
+            <Reveal
+              delay={index * 0.08}
+              key={plan.name}
+              variant={plan.highlight ? "pop" : index === 0 ? "left" : "right"}
+            >
               <CardShell className={`flex h-full flex-col ${plan.accent} ${plan.highlight ? "lg:-translate-y-4" : ""}`}>
                 <div className="flex items-start justify-between gap-4">
                   <div className="space-y-3">
                     <h3 className="font-display text-3xl leading-none">{plan.name}</h3>
                     <p className="text-sm leading-7 text-foreground/75">{plan.description}</p>
                   </div>
-                  {plan.highlight ? <Badge className="bg-card">Best value</Badge> : null}
+                  {plan.highlight ? (
+                    <Float amplitude={4} duration={4.1}>
+                      <Badge className="bg-card">Best value</Badge>
+                    </Float>
+                  ) : null}
                 </div>
 
                 <div className="theme-divider-y my-8 py-6">
@@ -38,16 +46,20 @@ export function PricingSection() {
                   </p>
                 </div>
 
-                <ul className="mt-auto space-y-3">
+                <RevealList className="mt-auto space-y-3">
                   {plan.features.map((feature) => (
-                    <li className="flex items-start gap-3 text-sm leading-7" key={feature}>
+                    <RevealListItem
+                      className="flex items-start gap-3 text-sm leading-7"
+                      key={feature}
+                      variant="left"
+                    >
                       <span className="theme-icon-disc mt-1 flex size-6 shrink-0 items-center justify-center bg-card">
                         <Check className="size-3" />
                       </span>
                       <span>{feature}</span>
-                    </li>
+                    </RevealListItem>
                   ))}
-                </ul>
+                </RevealList>
               </CardShell>
             </Reveal>
           ))}

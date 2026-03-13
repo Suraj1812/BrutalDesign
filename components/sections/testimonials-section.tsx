@@ -8,7 +8,7 @@ export function TestimonialsSection() {
   return (
     <section className="py-16 md:py-24" id="proof">
       <Container className="space-y-10">
-        <Reveal>
+        <Reveal variant="right">
           <SectionHeading
             description="The layout leaves room for social proof without smoothing out the sharp visual personality."
             eyebrow="Proof"
@@ -18,7 +18,11 @@ export function TestimonialsSection() {
 
         <div className="grid gap-5 lg:grid-cols-3">
           {testimonials.map((item, index) => (
-            <Reveal delay={index * 0.06} key={item.name}>
+            <Reveal
+              delay={index * 0.07}
+              key={item.name}
+              variant={index === 1 ? "pop" : "tilt"}
+            >
               <CardShell className={`h-full space-y-5 ${item.accent}`}>
                 <p className="text-lg leading-8 text-foreground">“{item.quote}”</p>
                 <div className="theme-divider-top pt-4">

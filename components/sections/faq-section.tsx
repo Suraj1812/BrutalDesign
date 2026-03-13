@@ -13,7 +13,7 @@ export function FAQSection() {
   return (
     <section className="py-16 md:py-24" id="faq">
       <Container className="space-y-10">
-        <Reveal>
+        <Reveal variant="right">
           <SectionHeading
             description="The interaction layer stays intentionally lightweight, but the important behavior is already in place."
             eyebrow="FAQ"
@@ -21,13 +21,19 @@ export function FAQSection() {
           />
         </Reveal>
 
-        <Reveal>
+        <Reveal delay={0.05}>
           <Accordion className="grid gap-4" collapsible type="single">
-            {faqItems.map((item) => (
-              <AccordionItem key={item.question} value={item.question}>
-                <AccordionTrigger>{item.question}</AccordionTrigger>
-                <AccordionContent>{item.answer}</AccordionContent>
-              </AccordionItem>
+            {faqItems.map((item, index) => (
+              <Reveal
+                delay={index * 0.05}
+                key={item.question}
+                variant={index % 2 === 0 ? "left" : "right"}
+              >
+                <AccordionItem value={item.question}>
+                  <AccordionTrigger>{item.question}</AccordionTrigger>
+                  <AccordionContent>{item.answer}</AccordionContent>
+                </AccordionItem>
+              </Reveal>
             ))}
           </Accordion>
         </Reveal>

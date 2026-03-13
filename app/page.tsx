@@ -6,12 +6,14 @@ import { PricingSection } from "@/components/sections/pricing-section";
 import { TestimonialsSection } from "@/components/sections/testimonials-section";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/layout/site-header";
+import { HomeStructuredData } from "@/components/seo/structured-data";
 
 export default function Home() {
   return (
     <>
+      <HomeStructuredData />
       <SiteHeader />
-      <main id="main-content">
+      <main className="overflow-x-clip" id="main-content">
         <HeroSection />
         <FeaturesSection />
         <TestimonialsSection />

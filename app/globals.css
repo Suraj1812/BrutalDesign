@@ -31,14 +31,16 @@ body {
   min-height: 100vh;
   background-color: var(--background);
   background-image:
-    radial-gradient(circle at top left, var(--page-glow-1), transparent 24%),
-    radial-gradient(circle at 80% 12%, var(--page-glow-2), transparent 24%),
-    radial-gradient(circle at 20% 88%, var(--page-glow-3), transparent 20%),
     linear-gradient(var(--page-grid-color) 1px, transparent 1px),
     linear-gradient(90deg, var(--page-grid-color) 1px, transparent 1px);
   background-size: 28px 28px;
   color: var(--foreground);
   font-family: var(--font-display), sans-serif;
+  overflow-x: clip;
+}
+
+section[id] {
+  scroll-margin-top: 6.5rem;
 }
 
 a {
@@ -174,6 +176,38 @@ textarea {
 
 .theme-dropdown-item[data-highlighted] {
   transform: translate(var(--surface-hover-x), var(--surface-hover-y));
+}
+
+@keyframes accordion-down {
+  from {
+    height: 0;
+    opacity: 0;
+  }
+
+  to {
+    height: var(--radix-accordion-content-height);
+    opacity: 1;
+  }
+}
+
+@keyframes accordion-up {
+  from {
+    height: var(--radix-accordion-content-height);
+    opacity: 1;
+  }
+
+  to {
+    height: 0;
+    opacity: 0;
+  }
+}
+
+.accordion-content[data-state="open"] {
+  animation: accordion-down 180ms ease-out;
+}
+
+.accordion-content[data-state="closed"] {
+  animation: accordion-up 160ms ease-in;
 }
 
 :focus-visible {
